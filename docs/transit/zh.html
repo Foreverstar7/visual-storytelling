@@ -1,0 +1,253 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Foreverstar7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>哪班车更早到？</title>
+<style>
+*{box-sizing:border-box}
+html{overflow-anchor:none;scrollbar-width:none;font-size:min(1.8vw,3vh)}
+body{margin:0;font:1rem/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--bg);color:var(--fg);transition:background-color .45s,color .45s}
+main{overflow:clip}
+section{height:calc(100vh + var(--extra))}
+article{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;width:74vw;margin-left:21vw}
+section:first-child article,section:last-child article{width:82vw;margin:auto}
+h1,h2{margin:0}
+h1,h2{line-height:1.24;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:3.55rem}h2{font-size:2.18rem}
+strong{color:var(--a)}
+[data-show]{opacity:var(--reveal);translate:0 calc((1 - var(--reveal)) * .5rem)}
+.off{visibility:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+nav{background:var(--bg);transition:background-color .45s;position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;z-index:2;font-size:.71rem;color:var(--mut)}
+nav button{display:block;text-align:left;padding:.47rem .6rem;border-left:2px solid;width:100%}
+nav button[aria-current=true],button:hover{color:var(--a)}
+#mode{position:fixed;right:2vw;top:2.5vh;z-index:3;font-size:.68rem;padding:.3rem .65rem;border:1px solid;border-radius:2em}
+#meter{position:fixed;top:0;height:3px;width:100%;background:var(--a);transform-origin:left;z-index:4}
+aside{display:none}
+.quick section:last-child article{min-height:100vh}
+.quick section{height:auto;background:var(--bg);color:var(--fg)}
+.quick article{position:relative;height:auto;padding:9vh 0;min-height:55vh}
+.quick aside{display:block;border-top:1px solid var(--mut);padding-top:1rem;margin-top:1.3rem;font-size:.9rem}
+aside button{display:block;text-align:left;padding:.32rem 0}
+aside button::before{content:"↗";margin-right:.7rem;color:var(--a)}
+.quick [data-show],.quick *{transition:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 主题与专用图形 */
+[data-theme="night"]{--bg:#092b30;--fg:#fff9e9;--mut:#b5cfca;--a:#ffbc69;--b:#70dfcc}
+[data-theme="paper"]{--bg:#faf5e8;--fg:#10383b;--mut:#435e61;--a:#a34614;--b:#007569}
+svg{display:block;width:100%;font:24px Consolas,"Microsoft YaHei",sans-serif;fill:currentColor}
+.a{color:var(--a)}.b{color:var(--b)}
+.map{margin:2rem 0 1rem}
+.chart{margin-top:1.2rem}
+.chart text{font-size:25px}
+.chart .result{font-size:34px;font-weight:bold}
+.chart .wait{fill:none;stroke:var(--mut);stroke-dasharray:4 8;stroke-width:5}
+.chart .ride{stroke:currentColor;stroke-width:12}
+.chart .station{fill:var(--bg);stroke:currentColor;stroke-width:6}
+.chart g{opacity:calc(var(--reveal,1) * var(--focus,1))}
+</style>
+<body data-theme="night" tabindex="-1" autofocus>
+<div id="meter"></div>
+<nav aria-label="章节"></nav>
+<button id="mode">速览　M</button>
+<main>
+<section data-title="出发" data-theme="night">
+<article>
+<h1>哪班车更早到？</h1>
+<svg class="map" viewBox="0 0 1160 195" role="img" aria-label="快线和普通线从同一站出发，在终点汇合">
+<path stroke="var(--b)" stroke-width="10" fill="none" d="M30 96H180C260 96 230 158 310 158H850C930 158 900 96 980 96H1130"/>
+<path stroke="var(--a)" stroke-width="10" fill="none" d="M30 96H180C260 96 230 34 310 34H850C930 34 900 96 980 96H1130"/>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="7">
+<circle cx="30" cy="96" r="16"/><circle cx="1130" cy="96" r="16"/>
+<circle cx="580" cy="34" r="10"/>
+<circle cx="340" cy="158" r="10"/><circle cx="460" cy="158" r="10"/><circle cx="580" cy="158" r="10"/><circle cx="700" cy="158" r="10"/><circle cx="820" cy="158" r="10"/>
+</g>
+<text x="580" y="105" text-anchor="middle">快线 18 分钟　 /　 普通线 25 分钟</text>
+</svg>
+</article></section>
+<section data-title="站台上" data-theme="paper">
+<article>
+<h2 id="question"></h2>
+<svg class="chart" viewBox="0 0 1080 340" role="img" aria-label="从到站时刻起，虚线表示等车，实线表示乘车">
+<text x="175" y="36">等车 ······</text><text x="420" y="36">乘车 ━━━</text>
+<g class="a" transform="translate(0 130)">
+<text fill="currentColor" y="9">快线</text>
+<path class="wait"/><path class="ride"/><circle class="station" r="11"/>
+<text class="depart" y="-28" text-anchor="middle"/><text class="result" y="10"/>
+</g>
+<g class="b" transform="translate(0 265)" data-show="1">
+<text fill="currentColor" y="9">普通线</text>
+<path class="wait"/><path class="ride"/><circle class="station" r="11"/>
+<text class="depart" y="-28" text-anchor="middle"/><text class="result" y="10"/>
+</g>
+</svg>
+
+<aside>
+<button>假设两条线都准点发车。08:00 到站，快线 08:12 发车，乘车 18 分钟，08:30 到达。</button>
+<button>普通线 08:02 发车，08:27 就到了，早了 3 分钟。</button>
+<button>如果晚出门 5 分钟呢？普通线每 10 分钟一班。</button>
+<button>08:05 到站，错过了 08:02 的普通线。两班车都在 08:12 发车。快线 08:30 到，普通线 08:37 到。快线早到 7 分钟。</button>
+</aside>
+</article></section>
+<section data-title="选择" data-theme="night">
+<article>
+<h2>快线能省下 7 分钟。<br>为了坐它，你要<strong>多等多久？</strong></h2>
+<aside><button>快线比普通线少坐 7 分钟。多等不到 7 分钟，快线先到。多等超过 7 分钟，普通线先到。恰好 7 分钟，两班车同时到达。</button></aside>
+</article></section>
+</main>
+<script>
+// 本次讲解专用。两张图采用同一时间比例。
+const chart=document.querySelector('.chart')
+function time(m){return '08:'+String(m).padStart(2,'0')}
+const question=document.querySelector('#question')
+const prompts=['08:00 到站，等快线吗？','08:00 到站，哪班车先到？','普通线每 10 分钟一班。晚到 5 分钟呢？','08:05 到站，哪班车先到？']
+chart.closest('section').addEventListener('step',({detail:{k,t}})=>{
+ const progress=Math.min(1,Math.max(0,t-2))
+ question.textContent=prompts[k]
+ question.style.opacity=1-.8*Math.abs(t-k)
+ timetable(chart,5*progress,[12,2+10*progress],[12,k<3?2:12],t)
+})
+function timetable(svg,start,departures,labels,t){
+ svg.querySelectorAll('g').forEach((row,i)=>{
+  const ride=[18,25][i],depart=departures[i],arrive=depart+ride
+  const x=175+(depart-start)*22,end=175+(arrive-start)*22
+  row.querySelector('.wait').setAttribute('d','M175 0H'+x)
+  row.querySelector('.ride').setAttribute('d','M'+x+' 0H'+end)
+  row.querySelector('circle').setAttribute('cx',x)
+  const label=row.querySelector('.depart'),result=row.querySelector('.result')
+  label.setAttribute('x',x)
+  label.textContent=time(labels[i])+' 发'
+  result.setAttribute('x',end+20)
+  result.textContent=time(labels[i]+ride)+' 到'
+  row.style.setProperty('--focus',1-.22*Math.max(0,1-Math.abs(t-(i?3:1))))
+ })
+}
+</script>
+<script>
+// 通用演示控制
+const sections=[...document.querySelectorAll('main > section')]
+const nav=document.querySelector('nav'),mode=document.querySelector('#mode'),meter=document.querySelector('#meter')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const scenes=sections.map((el,i)=>{
+ const button=document.createElement('button')
+ button.textContent=el.dataset.title
+ nav.append(button)
+ const notes=[...el.querySelectorAll('aside button')]
+ const reveals=[...el.querySelectorAll('[data-show]')]
+ const last=Math.max(0,notes.length-1,...reveals.map(n=>Number(n.dataset.show)))
+ el.style.setProperty('--extra',last*48+'vh')
+ button.onclick=()=>{button.blur();previous=stops[index];go(scenes[i].first,true)}
+ notes.forEach((b,k)=>b.onclick=()=>toggle(i,k))
+ return {el,button,last,reveals}
+})
+let stops=[],index=0,quick=false,saved,previous,frame,target
+function layout(){
+ stops=[]
+ scenes.forEach((s,i)=>{
+  s.first=stops.length
+  s.top=s.el.offsetTop
+  s.stride=s.last?(s.el.offsetHeight-innerHeight)/s.last:0
+  for(let k=0;k<=(quick?0:s.last);k++)stops.push({i,k,y:s.top+k*s.stride})
+  s.t=undefined
+ })
+}
+function paint(){
+ let best=Infinity
+ stops.forEach(({y},j)=>{
+  const d=Math.abs(scrollY-y)
+  if(d<best){best=d;index=j}
+ })
+ if(quick)index=stops.findLastIndex(s=>s.y<=scrollY+innerHeight*.18)
+ const current=stops[index]
+ document.body.dataset.theme=scenes[current.i].el.dataset.theme
+ nav.hidden=current.i===0||current.i===scenes.length-1
+ scenes.forEach((s,i)=>{
+  s.button.setAttribute('aria-current',String(current.i===i))
+  const k=quick?s.last:Math.max(0,Math.min(s.last,index-s.first))
+  const raw=s.last?(scrollY-s.top)/s.stride:0
+  const t=quick||reduced.matches||Math.abs(raw-k)<.005?k:Math.max(0,Math.min(s.last,raw))
+  if(s.t===t&&s.k===k)return
+  s.t=t;s.k=k
+  s.reveals.forEach(n=>{
+   const progress=Math.max(0,Math.min(1,t-Number(n.dataset.show)+1))
+   n.style.setProperty('--reveal',progress)
+   n.classList.toggle('off',progress===0)
+  })
+  s.el.dispatchEvent(new CustomEvent('step',{detail:{k,t,quick}}))
+ })
+ meter.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'
+}
+function cancel(){cancelAnimationFrame(frame);target=undefined}
+function go(j,jump=false){
+ cancel()
+ target=Math.max(0,Math.min(stops.length-1,j))
+ const start=scrollY,delta=stops[target].y-start,begin=performance.now()
+ function move(now){
+  const t=jump||reduced.matches?1:Math.min(1,(now-begin)/480)
+  scrollTo(0,start+delta*(.5-.5*Math.cos(Math.PI*t)))
+  if(t<1)frame=requestAnimationFrame(move)
+  else{target=undefined;paint()}
+ }
+ move(begin)
+}
+function toggle(i=stops[index].i,k){
+ if(!quick)saved=stops[index]
+ quick=!quick
+ document.body.classList.toggle('quick',quick)
+ mode.textContent=quick?'演示　M':'速览　M'
+ layout()
+ go(scenes[i].first+(quick?0:k??(saved.i===i?saved.k:0)),true)
+}
+mode.onclick=()=>{mode.blur();toggle()}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key.toLowerCase()==='m'&&!e.repeat){toggle();return}
+ if(e.key==='Backspace'&&previous){
+  e.preventDefault()
+  const back=previous
+  previous=stops[index]
+  go(scenes[back.i].first+(quick?0:back.k),true)
+  return
+ }
+ if(e.key===' '&&e.target.closest('button'))return
+ const d=({' ':e.shiftKey?-1:1,ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1})[e.key]
+ if(d){
+  e.preventDefault()
+  if(e.repeat)return
+  const ahead=(stops[index].y-scrollY)*d>1
+  go(target!==undefined?target+d:ahead?index:index+d)
+ }
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:stops.length-1,true)}
+})
+for(const event of ['wheel','touchstart','pointerdown'])addEventListener(event,cancel,{passive:true})
+addEventListener('scroll',paint,{passive:true})
+addEventListener('resize',()=>{const j=target??index;layout();go(j,true)})
+history.scrollRestoration='manual'
+layout()
+go(0,true)
+</script>
+</body></html>

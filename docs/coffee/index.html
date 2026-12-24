@@ -1,0 +1,290 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Foreverstar7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Will a second register cut the wait in half?</title>
+<style>
+*{box-sizing:border-box}
+html{overflow-anchor:none;scrollbar-width:none;font-size:min(1.8vw,3vh)}
+body{margin:0;font:1rem/1.5 Arial,sans-serif;background:var(--bg);color:var(--fg);transition:background-color .45s,color .45s}
+main{overflow:clip}
+section{height:calc(100vh + var(--extra))}
+article{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;width:74vw;margin-left:21vw}
+section:first-child article,section:last-child article{width:82vw;margin:auto}
+h1,h2{margin:0}
+h1,h2{line-height:1.24;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:3.1rem}h2{font-size:2.18rem}
+strong{color:var(--a)}
+[data-show]{opacity:var(--reveal);transform:translateY(calc((1 - var(--reveal)) * .5rem))}
+.off{visibility:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+nav{background:var(--bg);transition:background-color .45s;position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;z-index:2;font-size:.71rem;color:var(--mut)}
+nav button{display:block;text-align:left;padding:.47rem .6rem;border-left:2px solid;width:100%}
+nav button[aria-current=true],button:hover{color:var(--a)}
+#mode{position:fixed;right:2vw;top:2.5vh;z-index:3;font-size:.68rem;padding:.3rem .65rem;border:1px solid;border-radius:2em}
+#meter{position:fixed;top:0;height:3px;width:100%;background:var(--a);transform-origin:left;z-index:4}
+aside{display:none}
+.quick section:last-child article{min-height:100vh}
+.quick section{height:auto;background:var(--bg);color:var(--fg)}
+.quick article{position:relative;height:auto;padding:9vh 0;min-height:55vh}
+.quick aside{display:block;border-top:1px solid var(--mut);padding-top:1rem;margin-top:1.3rem;font-size:.9rem}
+aside button{display:block;text-align:left;padding:.32rem 0}
+aside button::before{content:"↗";margin-right:.7rem;color:var(--a)}
+.quick [data-show],.quick *{transition:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Topic styles */
+[data-theme="roast"]{--bg:#321e1b;--fg:#fff2d8;--a:#ffaf69;--mut:#dcbeab}
+[data-theme="cream"]{--bg:#fff3db;--fg:#321e1b;--a:#a23817;--mut:#73554a}
+h1,h2{font-family:Georgia,serif;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+h1{font-size:3.3rem}
+h2{font-size:1.78rem}
+svg{display:block;width:100%;fill:currentColor;font:bold 27px Arial,sans-serif}
+.cover{display:flex;align-items:center;justify-content:space-between}
+.cover svg{width:34%}
+.plot{margin-top:1.25rem}
+.plot .digit{font:700 31px Consolas,monospace;fill:#fff7e6}
+
+table{border-collapse:collapse;margin-top:2rem;width:94%;text-align:left;font-size:1.23rem}
+td,th{padding:.44rem 0;border-bottom:1px solid #826355}
+td+td{font:700 1.45rem Consolas,monospace}
+th{font-size:1rem;color:var(--mut)}
+td.best{color:var(--a)}
+</style>
+<body data-theme="roast" tabindex="-1" autofocus>
+<div id="meter"></div>
+<nav aria-label="Chapters"></nav>
+<button id="mode">Overview · M</button>
+<main>
+<section data-title="The café" data-theme="roast">
+<article><div class="cover">
+<h1>Will a second<br>register cut the<br>wait <strong>in half?</strong></h1>
+<svg viewBox="0 0 390 490" aria-hidden="true">
+<ellipse cx="204" cy="441" rx="168" ry="15" fill="#190e0c"/>
+<g fill="none" stroke="#ffaf69" stroke-width="9" stroke-linecap="round"><path d="M160 112C110 70 202 62 153 19M220 109C184 77 249 64 222 41"/></g>
+<g transform="rotate(8 183 301)">
+<path fill="#fff2d8" d="M65 180H322L289 436Q194 455 98 436Z"/>
+<path fill="#ff8a4c" d="M62 243Q185 257 325 243L307 376Q182 392 80 376Z"/>
+<path fill="#7b3422" d="M46 159H342V191Q194 203 46 191Z"/>
+<path fill="#ffa55e" d="M65 155L80 129Q192 117 308 129L323 155Z"/>
+<g transform="rotate(27 194 316)"><ellipse cx="194" cy="316" rx="34" ry="48" fill="#321e1b"/><path d="M194 267C155 308 237 326 194 365" fill="none" stroke="#ff8a4c" stroke-width="7"/></g>
+</g></svg></div></article></section>
+<section data-title="Six customers" data-theme="cream"><article>
+<h2>Six customers arrive at 09:00</h2>
+<svg class="plot" viewBox="0 0 1080 395" role="img" aria-label="Six customers order and collect their drinks in sequence">
+<defs><g id="guest"><circle cy="66" r="34"/><path d="M-63 190V168Q-63 109 0 109T63 168V190Z"/></g></defs>
+<g fill="#a23817"><use href="#guest" x="90"/><use href="#guest" x="270"/><use href="#guest" x="450"/><use href="#guest" x="630"/><use href="#guest" x="810"/><use href="#guest" x="990"/></g>
+<g class="digit" text-anchor="middle"><text y="162" x="90">1</text><text y="162" x="270">2</text><text y="162" x="450">3</text><text y="162" x="630">4</text><text y="162" x="810">5</text><text y="162" x="990">6</text></g>
+<g data-show="1" font-size="32"><text x="28" y="297" fill="#a23817">1 register · 1 min per order</text><text x="574" y="297" fill="#135e51">1 barista · 2 min per cup</text><text x="28" y="377" font-size="29">Brewing can start after each order. Serve in order.</text></g>
+</svg>
+<aside><button>All six arrive at 09:00. Their numbers set the order of service.</button><button>Each register takes one order at a time. Each barista makes one drink at a time.</button></aside>
+</article></section>
+<section data-title="Order and brew" data-theme="cream"><article>
+<h2></h2><svg class="plot" viewBox="0 0 1080 470" role="img" aria-label="One register and one barista. Numbers identify customers."></svg>
+<aside>
+<button>At 09:01 the first order is in. The barista starts making drink 1.</button>
+<button>At 09:02 the second order is in. Drink 1 is halfway done.</button>
+<button>At 09:06 everyone has ordered. How many have their coffee?</button>
+<button>The first two drinks were ready at 09:03 and 09:05. Drink 3 is still brewing.</button>
+<button>Twelve minutes of brewing from 09:01 puts the last drink at 09:13.</button>
+</aside></article></section>
+<section data-title="Extra register" data-theme="cream"><article>
+<h2></h2><svg class="plot" viewBox="0 0 1080 470" role="img" aria-label="Two registers and one barista. Numbers identify customers."></svg>
+<aside>
+<button>With two registers all orders are in by 09:03. One barista makes all six drinks.</button>
+<button>The first drink still starts at 09:01. All six pickup times stay the same.</button>
+</aside></article></section>
+<section data-title="Extra barista" data-theme="cream"><article>
+<h2></h2><svg class="plot" viewBox="0 0 1080 470" role="img" aria-label="One register and two independent baristas. Numbers identify customers."></svg>
+<aside>
+<button>Back to one register. Two baristas can work independently, starting at 09:01 and 09:02.</button>
+<button>Each makes three drinks. Customer 5 picks up at 09:07 and customer 6 at 09:08.</button>
+</aside></article></section>
+<section data-title="The choice" data-theme="roast"><article>
+<h2>Clear the line or serve the last cup sooner?<br>Would you make <strong>the same choice?</strong></h2>
+<table><thead><tr><th>Setup</th><th>Last order</th><th>Last pickup</th></tr></thead><tbody>
+<tr><td>One of each</td><td>09:06</td><td>09:13</td></tr>
+<tr><td>Extra register</td><td class="best">09:03</td><td>09:13</td></tr>
+<tr><td>Extra barista</td><td>09:06</td><td class="best">09:08</td></tr>
+</tbody></table>
+</article></section>
+</main>
+<script>
+const stories=[
+ {titles:['09:01 · First order in','09:02 · Second order in, first cup halfway done','09:06 · The line is gone. Who has coffee?','09:06 · Two served, the third cup brewing','09:13 · Last cup ready'],orders:[1,2,6,6,6],brews:[1,2,2,6,13]},
+ {titles:['09:03 · All orders in. Earlier coffee?','09:13 · Every pickup time stays the same'],orders:[3,3],brews:[3,13]},
+ {titles:['Two baristas. When is the last cup ready?','09:08 · Barista B finishes the last cup'],orders:[2,6],brews:[2,8]}
+]
+function draw(parent,name,attrs,content){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',name)
+ for(const key in attrs)n.setAttribute(key,attrs[key])
+ if(content!==undefined)n.textContent=content
+ parent.append(n)
+ return n
+}
+document.querySelectorAll('article h2:empty + svg').forEach((svg,i)=>{
+ const {titles,orders,brews}=stories[i]
+ const machines=i===1?2:1,people=i===2?2:1
+ const x=m=>194+m*63
+ const label=(p,x,y,txt,attrs={})=>draw(p,'text',{x,y,...attrs},txt)
+ for(let m=0;m<=13;m++){
+  draw(svg,'path',{d:'M'+x(m)+' 58V448',stroke:'#dbc7a8','stroke-width':2})
+  if((m%2===0&&m<12)||m===13)label(svg,x(m),41,'09:'+String(m).padStart(2,'0'),{'text-anchor':'middle','font-size':24,'font-family':'Consolas'})
+ }
+ const coffee=draw(svg,'g',{})
+ const bars=[]
+ for(const making of [false,true]){
+  const n=making?people:machines,group=making?coffee:svg,color=making?'#135e51':'#a23817'
+  const y=j=>(making?262:82)+(n===1?38:76*(j%n))
+  for(let j=0;j<n;j++)label(group,0,y(j)+40,(making?'Barista':'Register')+(n===1?'':j?' B':' A'),{fill:color})
+  for(let j=0;j<6;j++){
+   const start=making?1+j%people+2*Math.floor(j/people):Math.floor(j/machines)
+   const span=making?2:1
+   const rect=draw(group,'rect',{x:x(start)+2,y:y(j),height:60,rx:7,fill:color})
+   const digit=label(group,x(start+span/2),y(j)+40,j+1,{class:'digit','text-anchor':'middle'})
+   bars.push({start,span,rect,digit,making})
+  }
+ }
+ svg.closest('section').addEventListener('step',({detail:{k,t}})=>{
+  const a=Math.floor(t),b=Math.ceil(t)
+  const mix=v=>v[a]+(v[b]-v[a])*(t-a)
+  const title=svg.previousElementSibling
+  title.textContent=titles[k]
+  title.style.opacity=1-Math.abs(t-k)
+  coffee.setAttribute('opacity',i===0?Math.min(1,Math.abs(t-2)):1)
+  for(const {start,span,rect,digit,making} of bars){
+   const width=Math.max(0,Math.min(span,mix(making?brews:orders)-start)*63-4)
+   rect.setAttribute('width',width)
+   digit.setAttribute('x',x(start)+2+width/2)
+   digit.setAttribute('opacity',Math.max(0,Math.min(1,(width-19)/18)))
+  }
+ })
+})
+</script>
+<script>
+// Presentation controls
+const sections=[...document.querySelectorAll('main > section')]
+const nav=document.querySelector('nav'),mode=document.querySelector('#mode'),meter=document.querySelector('#meter')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const scenes=sections.map((el,i)=>{
+ const button=document.createElement('button')
+ button.textContent=el.dataset.title
+ nav.append(button)
+ const notes=[...el.querySelectorAll('aside button')]
+ const reveals=[...el.querySelectorAll('[data-show]')]
+ const last=Math.max(0,notes.length-1,...reveals.map(n=>Number(n.dataset.show)))
+ el.style.setProperty('--extra',last*48+'vh')
+ button.onclick=()=>{button.blur();previous=stops[index];go(scenes[i].first,true)}
+ notes.forEach((b,k)=>b.onclick=()=>toggle(i,k))
+ return {el,button,last,reveals}
+})
+let stops=[],index=0,quick=false,saved,previous,frame,target
+function layout(){
+ stops=[]
+ scenes.forEach((s,i)=>{
+  s.first=stops.length
+  s.top=s.el.offsetTop
+  s.stride=s.last?(s.el.offsetHeight-innerHeight)/s.last:0
+  for(let k=0;k<=(quick?0:s.last);k++)stops.push({i,k,y:s.top+k*s.stride})
+  s.t=undefined
+ })
+}
+function paint(){
+ let best=Infinity
+ stops.forEach(({y},j)=>{
+  const d=Math.abs(scrollY-y)
+  if(d<best){best=d;index=j}
+ })
+ if(quick)index=stops.findLastIndex(s=>s.y<=scrollY+innerHeight*.18)
+ const current=stops[index]
+ document.body.dataset.theme=scenes[current.i].el.dataset.theme
+ nav.hidden=current.i===0||current.i===scenes.length-1
+ scenes.forEach((s,i)=>{
+  s.button.setAttribute('aria-current',String(current.i===i))
+  const k=quick?s.last:Math.max(0,Math.min(s.last,index-s.first))
+  const raw=s.last?(scrollY-s.top)/s.stride:0
+  const t=quick||reduced.matches||Math.abs(raw-k)<.005?k:Math.max(0,Math.min(s.last,raw))
+  if(s.t===t&&s.k===k)return
+  s.t=t;s.k=k
+  s.reveals.forEach(n=>{
+   const progress=Math.max(0,Math.min(1,t-Number(n.dataset.show)+1))
+   n.style.setProperty('--reveal',progress)
+   n.classList.toggle('off',progress===0)
+  })
+  s.el.dispatchEvent(new CustomEvent('step',{detail:{k,t,quick}}))
+ })
+ meter.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'
+}
+function cancel(){cancelAnimationFrame(frame);target=undefined}
+function go(j,jump=false){
+ cancel()
+ target=Math.max(0,Math.min(stops.length-1,j))
+ const start=scrollY,delta=stops[target].y-start,begin=performance.now()
+ function move(now){
+  const t=jump||reduced.matches?1:Math.min(1,(now-begin)/480)
+  scrollTo(0,start+delta*(.5-.5*Math.cos(Math.PI*t)))
+  if(t<1)frame=requestAnimationFrame(move)
+  else{target=undefined;paint()}
+ }
+ move(begin)
+}
+function toggle(i=stops[index].i,k){
+ if(!quick)saved=stops[index]
+ quick=!quick
+ document.body.classList.toggle('quick',quick)
+ mode.textContent=quick?'Present · M':'Overview · M'
+ layout()
+ go(scenes[i].first+(quick?0:k??(saved.i===i?saved.k:0)),true)
+}
+mode.onclick=()=>{mode.blur();toggle()}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key.toLowerCase()==='m'&&!e.repeat){toggle();return}
+ if(e.key==='Backspace'&&previous){
+  e.preventDefault()
+  const back=previous
+  previous=stops[index]
+  go(scenes[back.i].first+(quick?0:back.k),true)
+  return
+ }
+ if(e.key===' '&&e.target.closest('button'))return
+ const d=({' ':e.shiftKey?-1:1,ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1})[e.key]
+ if(d){
+  e.preventDefault()
+  if(e.repeat)return
+  const ahead=(stops[index].y-scrollY)*d>1
+  go(target!==undefined?target+d:ahead?index:index+d)
+ }
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:stops.length-1,true)}
+})
+for(const event of ['wheel','touchstart','pointerdown'])addEventListener(event,cancel,{passive:true})
+addEventListener('scroll',paint,{passive:true})
+addEventListener('resize',()=>{const j=target??index;layout();go(j,true)})
+history.scrollRestoration='manual'
+layout()
+go(0,true)
+</script>
+</body></html>

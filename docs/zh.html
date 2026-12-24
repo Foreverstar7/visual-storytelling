@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Storytelling · 演示体验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:#172f30;font:17px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(89%,1240px);margin:0 auto;padding:30px 0 60px}
+header,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bac3bc;padding-bottom:19px}
+header b{display:flex;align-items:center;gap:12px}
+a,summary{color:inherit;text-decoration:none;cursor:pointer}
+a:hover,summary:hover{color:#a73912;text-decoration:underline;text-underline-offset:5px}
+h1{font:500 clamp(46px,7.4vw,105px)/1.04 Georgia,"Songti SC",serif;letter-spacing:-.055em;text-wrap:balance;margin:clamp(36px,6vh,82px) 0 20px}
+:lang(zh-CN) h1{font:bold clamp(32px,5.2vw,74px)/1.22 "Microsoft YaHei",sans-serif}
+p,small,summary,footer{color:#475f5d}
+.intro{margin:0 0 38px;font-size:clamp(16px,1.5vw,20px)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+img{width:100%;height:auto;display:block;border-radius:8px}
+.actions{font-weight:650;margin:16px 0 5px;font-size:19px}
+span{color:#af411b}
+small,summary,footer{font-size:15px;font-weight:400}
+details p{max-width:58ch}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #bac3bc}
+@media(max-width:740px){section{grid-template-columns:1fr}header b{font-size:15px}main{padding-top:20px}.intro{margin-bottom:24px}}
+</style>
+<main>
+<header><b><svg aria-hidden="true" width="32" height="26" viewBox="0 0 32 26" fill="none" stroke-width="3"><path stroke="#ae4019" d="M1 13h8C17 13 15 3 23 3h8"/><path stroke="#127165" d="M1 13h8C17 13 15 23 23 23h8"/></svg>Visual Storytelling</b>
+<a lang="en" href="index.html">English</a></header>
+<h1>讲到哪一步，图就变到哪一步</h1>
+<p class="intro">滚动到图形变化的中途，停下来观察。用方向键继续讲解，按 M 看完整思路。</p>
+<section><article>
+<a href="coffee/zh.html" aria-label="打开演示 · 多开一个窗口，排队就快一倍吗？"><img src="images/coffee-zh.png" width="1280" height="720" alt="多开一个窗口，排队就快一倍吗？"></a>
+<div class="actions"><a href="coffee/zh.html">打开演示 <span>↗</span></a><small>13 个停顿</small></div>
+<details><summary>阅读讲稿</summary><p>想象一间小咖啡店，早上九点门口同时来了六位客人。只有一台点单机，一位咖啡师。为方便计算，假设点单每人一分钟，做一杯咖啡两分钟，点完就可以开始做，按顺序取杯。</p><p>先看第一位和第二位，点单和制作可以同时发生。等最后一个人点完单，店门口的队伍已经消失。可这时有几个人真正拿到咖啡？</p><p>如果再开一台点单机，六个人只需要三分钟就能点完，是不是大家也能更早喝到？</p><p>我们再换一个方案，只用原来的一台点单机，多请一位咖啡师，两人可以各自独立制作。最后一杯什么时候做好？</p><p>如果你在乎的是门口别挡路，和在乎最后一位客人几点能走，你会做同一个选择吗？</p></details>
+</article>
+<article>
+<a href="transit/zh.html" aria-label="打开演示 · 哪班车更早到？"><img src="images/transit-zh.png" width="1280" height="720" alt="哪班车更早到？"></a>
+<div class="actions"><a href="transit/zh.html">打开演示 <span>↗</span></a><small>6 个停顿</small></div>
+<details><summary>阅读讲稿</summary><p>同一个站台，两班车去同一个终点。快线要坐 18 分钟，普通线要坐 25 分钟。你会选哪班？</p><p>假设两班车都准点。你八点到站，快线 08:12 发车，08:30 到。普通线 08:02 就发车，坐得久一点，却能在 08:27 到，反而早了三分钟。</p><p>现在晚五分钟到站。普通线每十分钟一班，刚才那班已经走了。接下来两班车都是 08:12 发车，快线 08:30 到，普通线 08:37 到。</p><p>快线能省下七分钟车程。为了坐它，你愿意多等多久？如果恰好多等七分钟，两班车就会同时到。</p></details>
+</article></section>
+<footer><div>安装到 Codex</div>
+<a href="https://github.com/Foreverstar7/visual-storytelling/blob/main/README.zh-CN.md#安装">GitHub ↗</a></footer>
+</main></html>
