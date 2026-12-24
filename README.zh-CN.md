@@ -6,12 +6,13 @@
 
 [体验演示](https://foreverstar7.github.io/visual-storytelling/zh.html) · [安装](#安装) · [查看技能指令](skills/visual-storytelling/SKILL.md)
 
-[![六位客人同时到店。对比增加点单机和增加咖啡师后的时间线。](docs/images/preview-zh.gif)](https://foreverstar7.github.io/visual-storytelling/coffee/zh.html)
+[![库存检查和贺卡分成两条路径，再汇合到打包环节。](docs/images/order-zh.webp)](https://foreverstar7.github.io/visual-storytelling/order/zh.html)
 
 ## 对照讲稿看演示
 
 | 案例 | 试一试 | 讲稿 |
 | --- | --- | --- |
+| [一笔订单走几条路？](https://foreverstar7.github.io/visual-storytelling/order/zh.html) | 回退到两条路并行的位置，再看看普通订单怎么绕过写卡环节。 | [阅读](docs/order/script.zh-CN.md) |
 | [多开一个窗口，排队就快一倍吗？](https://foreverstar7.github.io/visual-storytelling/coffee/zh.html) | 跟着六份订单走一遍，对比最后点单和最后取杯的时间。 | [阅读](docs/coffee/script.zh-CN.md) |
 | [哪班车更早到？](https://foreverstar7.github.io/visual-storytelling/transit/zh.html) | 晚五分钟到站，看看还会不会选同一班车。 | [阅读](docs/transit/script.zh-CN.md) |
 

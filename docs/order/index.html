@@ -1,0 +1,261 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Foreverstar7
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>How many routes can one order take?</title>
+<style>
+*{box-sizing:border-box}
+html{overflow-anchor:none;scrollbar-width:none;font-size:min(1.8vw,3vh)}
+body{margin:0;font:1rem/1.5 Arial,sans-serif;background:var(--bg);color:var(--fg);transition:background-color .45s,color .45s}
+main{overflow:clip}
+section{height:calc(100vh + var(--extra))}
+article{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;width:74vw;margin-left:21vw}
+section:first-child article,section:last-child article{width:82vw;margin:auto}
+h1,h2{margin:0}
+h1,h2{line-height:1.24;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:3.1rem}h2{font-size:2.18rem}
+strong{color:var(--a)}
+[data-show]{opacity:var(--reveal);translate:0 calc((1 - var(--reveal)) * .5rem)}
+.off{visibility:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+nav{background:var(--bg);transition:background-color .45s;position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;z-index:2;font-size:.71rem;color:var(--mut)}
+nav button{display:block;text-align:left;padding:.47rem .6rem;border-left:2px solid;width:100%}
+nav button[aria-current=true],button:hover{color:var(--a)}
+#mode{position:fixed;right:2vw;top:2.5vh;z-index:3;font-size:.68rem;padding:.3rem .65rem;border:1px solid;border-radius:2em}
+#meter{position:fixed;top:0;height:3px;width:100%;background:var(--a);transform-origin:left;z-index:4}
+aside{display:none}
+.quick section:last-child article{min-height:100vh}
+.quick section{height:auto;background:var(--bg);color:var(--fg)}
+.quick article{position:relative;height:auto;padding:9vh 0;min-height:55vh}
+.quick aside{display:block;border-top:1px solid var(--mut);padding-top:1rem;margin-top:1.3rem;font-size:.9rem}
+aside button{display:block;text-align:left;padding:.32rem 0}
+aside button::before{content:"↗";margin-right:.7rem;color:var(--a)}
+.quick [data-show],.quick *{transition:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{--bg:#fff8e6;--fg:#153932;--a:#c63d1b;--mut:#687369;background-image:radial-gradient(#a8905922 .85px,transparent 1px);background-size:19px 19px}
+main section:first-child article{width:min(96vw,177vh)}
+#mode{font-size:max(13px,.62rem);border-color:#15393244}
+#meter{height:4px}
+svg{width:100%;display:block;flex:none;overflow:visible;text-anchor:middle;fill:var(--fg);font:bold 33px Arial,"Microsoft YaHei",sans-serif}
+#headline{font:bold 73px Georgia,"Microsoft YaHei",serif;letter-spacing:-2px}
+:lang(zh-CN) #headline{letter-spacing:1px}
+.art{stroke:#153932;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.rail{fill:none;stroke:#186958;stroke-width:10;stroke-linecap:round}
+#stamp{font-size:26px;fill:#bc321a}
+#regular{fill:#145e4f}
+.quick article{max-width:70vw}
+.quick aside{columns:2;column-gap:2rem}
+aside button{break-inside:avoid;font-size:max(15px,.82rem)}
+@media(max-aspect-ratio:1/1){.quick article{max-width:90vw}.quick aside{columns:1}}
+</style>
+<body tabindex="-1" autofocus>
+<div id="meter"></div>
+<nav aria-label="Chapters"></nav>
+<button id="mode">Overview · M</button>
+<main><section data-title="How many routes can one order take?" data-theme="shop"><article>
+<svg viewBox="0 0 1440 780" role="img" aria-labelledby="headline desc">
+<text x="720" y="143" id="headline"></text>
+<desc id="desc"></desc>
+<g id="rails"><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g><g><path class="rail"/><path class="rail" style="stroke:#d94922" pathLength="1"/><path fill="#186958" d="M-10-14L11 0L-10 14Z"/></g></g>
+<text id="regular" x="720" y="287">Regular</text>
+<g id="stations"><g><g class="art"><ellipse cx="0" cy="63" rx="74" ry="8" fill="#64431d" opacity=".13" stroke="none"/><path fill="#fffbec" d="M-61-27H61V59H-61Z"/><path fill="#91cfb4" d="M-51-6H5V37H-51ZM17 59V-6H49V59Z"/>
+<path fill="#ffd366" d="M-41 37V14H-8V37Z"/><path d="M-30 15V22H-20V15M24 24V30M-68 60H68"/>
+<path fill="#fa633d" d="M-58-66H58L72-34V-29C72-11 48-11 48-29C48-11 24-11 24-29C24-11 0-11 0-29C0-11-24-11-24-29C-24-11-48-11-48-29C-48-11-72-11-72-29V-34Z"/>
+<path fill="#fff9dd" d="M-38-66H-19L-24-34V-29C-24-11-48-11-48-29V-34ZM0-66H19L24-34V-29C24-11 0-11 0-29ZM38-66H58L72-34V-29C72-11 48-11 48-29V-34Z"/><path d="M-72-34H72M-51-73H51"/></g><text y="119">Take order</text></g><g><g class="art"><ellipse cx="0" cy="63" rx="74" ry="8" fill="#64431d" opacity=".13" stroke="none"/><path fill="#82c9ae" d="M-63 62V-62H-53V62ZM53 62V-62H63V62Z"/><path fill="#fffbec" d="M-53-53H53V54H-53Z"/><g class="goods"><path fill="#ffce61" d="M-46-6V-45H-5V-6ZM-23 49V10H43V49Z"/><path fill="#fa633d" d="M4-6V-35H45V-6Z"/><path fill="#fff9dd" d="M-31-45V-31H-20V-45ZM19-35V-23H30V-35ZM3 10V25H17V10Z"/></g><path fill="#82c9ae" d="M-68-6H68V2H-68ZM-68 46H68V55H-68ZM-68-65H68V-56H-68Z"/></g><text y="119">Check stock</text></g><g><g class="art"><ellipse cx="0" cy="63" rx="74" ry="8" fill="#64431d" opacity=".13" stroke="none"/><path fill="#ef613f" d="M-69-20L0-68L69-20V51H-69Z"/><g transform="rotate(-9)"><rect fill="#fffbe6" x="-49" y="-66" width="98" height="92" rx="4"/><path fill="#ff603d" d="M0-13C-43-38-10-57 0-41C10-57 43-38 0-13Z"/><path d="M-24-2H25"/></g><path fill="#ffcd58" d="M-69-20L0 19L69-20V56H-69Z"/><path fill="#ffe09a" d="M-69 56L-9 13Q0 7 9 13L69 56Z"/></g><text y="119">Write card</text></g><g><g class="art"><ellipse cx="0" cy="63" rx="74" ry="8" fill="#64431d" opacity=".13" stroke="none"/><path fill="#dc8a40" d="M-56-32L0-55L56-32V32L0 62L-56 32Z"/><path fill="#ffe299" d="M-56-32L-75-55L-20-76L0-55L20-76L75-55L56-32L0-55Z"/>
+<path fill="#ffca5a" d="M-56-32L0-7L56-32V36L0 62L-56 36Z"/><path fill="#ffac47" d="M0-7L56-32V36L0 62Z"/><path fill="#ffe498" d="M-56-32L0-7L-18 18L-76-6ZM56-32L0-7L18 18L76-6Z"/><path d="M0-6V59M-39 28L-24 35"/></g><text y="119">Pack</text></g><g><g class="art"><ellipse cx="0" cy="63" rx="74" ry="8" fill="#64431d" opacity=".13" stroke="none"/><path fill="#fd613e" d="M-77-45Q-77-52-70-52H18V39H-77Z"/><path fill="#ffcf5f" d="M18-28H51L77 4V39H18Z"/><path fill="#b8e4d7" d="M30-17H47L65 5H30Z"/><path fill="#fffbe8" d="M-82 28H81V41H-82Z"/><path fill="#fffbe9" d="M-55-11H-24V-21L-6-5L-24 11V1H-55Z"/>
+<circle cx="-48" cy="41" r="19" fill="#233c36"/><circle cx="-48" cy="41" r="9" fill="#fff8ea"/><circle cx="49" cy="41" r="19" fill="#233c36"/><circle cx="49" cy="41" r="9" fill="#fff8ea"/><path d="M-89-21H-105M-89-7H-119M-89 7H-99"/></g><text y="119">Ship</text></g></g>
+<g id="stamp" transform="translate(720 455) rotate(-8)"><rect fill="#fff3df" stroke="#bc321a" stroke-width="5" x="-108" y="-33" width="216" height="66" rx="6"/><rect fill="none" stroke="#bc321a" stroke-width="1.6" x="-101" y="-26" width="202" height="52" rx="3"/><text y="9">SOLD OUT</text></g>
+<path id="cross" stroke="#ca3918" stroke-width="11" stroke-linecap="round" d="M-62-63L62 60M62-63L-62 60"/>
+</svg>
+<aside><button>At first, our little shop took the order, packed it and shipped it.</button><button>Then one day, we accepted an order for an item that had already sold out.</button><button>So we added a stock check before packing.</button><button>Later, customers could choose gift wrapping. Could the clerk write the card while the warehouse checked stock? We could bring the two paths back together just before packing.</button><button>But if the item was out of stock, we’d have written that card for nothing.</button><button>We moved the card step. Now the clerk waits for the warehouse to confirm the item is in stock.</button><button>A regular order needs no card. Once we know the item is in stock, it can go straight to packing.</button><button>Now follow just one regular order. Which route did it take?</button></aside></article></section></main>
+<script>
+const titles=["How many routes can one order take?","Order accepted. Item sold out.","Check stock before packing.","Can we do both at once?","No stock. A wasted card.","Stock first, then the card.","What if it’s a regular order?","Which route did this order take?"]
+const el=id=>document.getElementById(id)
+const clamp=n=>Math.min(1,Math.max(0,n))
+function draw(t,k,quick){
+ const step=(start,len=1)=>clamp((t-start)/len)
+ const add=step(1),fork=step(2),join=step(4),skip=step(5),trace=step(6)
+ const fail=step(0)-step(1,.42),waste=step(3)-step(4,.45)
+ const title=el('headline')
+ title.textContent=titles[quick?0:k]
+ title.style.fontSize='77px'
+ title.style.fontSize=Math.min(77,Math.floor(1290/title.getComputedTextLength()*77))+'px'
+ title.style.opacity=1-.83*Math.pow(Math.sin(Math.PI*(t-k)),4)
+ el('desc').textContent=document.querySelectorAll('aside button')[k].textContent
+ const y=458
+ const shop=[230-90*add,y],stock=[525-100*step(4,.62),y-135*(fork-join)]
+ const pack=[720+195*add+100*join,y],ship=[1210+90*add,y]
+ const card=[525+195*step(4,.62),y+144*(fork-step(4.37,.63)+skip)]
+ const pts=[shop,stock,card,pack,ship]
+ const shown=[1,step(1.24,.76),step(2.47,.53)*(1-.8*trace),1-.83*(fail+waste),1-.83*(fail+waste)]
+ Array.from(el('stations').children).forEach((g,i)=>{
+   const scale=(1.22-.22*add)*(i===1?.58+.42*step(1.24,.76):i===2?.68+.32*fork:1)
+   g.setAttribute('transform','translate('+pts[i]+') scale('+scale+')')
+   g.style.opacity=shown[i]
+   if(i===1){
+      const raised=step(2,.22)-step(4.76,.24)
+      g.lastElementChild.setAttribute('y',raised>.5?-98:119)
+      g.lastElementChild.style.opacity=1-Math.sin(Math.PI*raised)
+   }
+ })
+ el('stamp').style.opacity=fail+waste
+ el('stamp').setAttribute('transform','translate('+(t<2?pack:stock)+') rotate(-8)')
+ el('cross').style.opacity=waste
+ el('cross').setAttribute('transform','translate('+card+')')
+ document.querySelector('.goods').style.opacity=1-waste
+ el('regular').style.opacity=step(5.3,.7)
+ const muted=1-.82*(fail+waste),dim=1-.81*trace
+ function rail(i,a,b,opacity,active=0,arch=0){
+   const g=el('rails').children[i],line=g.firstElementChild,arrow=g.lastElementChild
+   const [x,y]=a,[u,v]=b,d=(u-x)*.6,m=(u+x)/2,h=(y+v)/2-arch
+   const path=arch?'M'+a+'C'+[x+d*.65,y,m-d*.65,h,m-50,h]+'H'+(m+50)+'C'+[m+d*.65,h,u-d*.65,v,u,v]:'M'+a+'C'+[x+d,y,u-d,v,u,v]
+   line.setAttribute('d',path)
+   const trail=g.children[1]
+   trail.setAttribute('d',path)
+   trail.style.strokeDasharray=active+' 2'
+   trail.style.opacity=active?1:0
+   arrow.style.fill=active>.5?'#d94922':'#186958'
+   arrow.setAttribute('transform','translate('+[m,h]+') rotate('+(arch?0:Math.atan2(v-y,.4*(u-x))*180/Math.PI)+')')
+   g.style.opacity=opacity
+ }
+ rail(0,shop,[pack[0]+(stock[0]-pack[0])*add,stock[1]],muted+(1-muted)*fork,step(6,.28))
+ rail(1,stock,pack,step(1,.27)*(1-step(4,.72))*muted)
+ rail(2,pack,ship,muted,step(6.72,.28))
+ const slide=step(4.12,.59)
+ const base=el('rails').firstElementChild.firstElementChild
+ const split=base.getPointAtLength(base.getTotalLength()*slide)
+ rail(3,[split.x,split.y],card,step(2.18,.82)*dim)
+ rail(4,card,pack,step(2.18,.82)*muted*dim)
+ rail(5,stock,pack,skip,step(6.24,.52),142*skip)
+}
+document.querySelector('section').addEventListener('step',({detail:{t,k,quick}})=>draw(t,k,quick))
+</script>
+<script>
+// Presentation controls
+const sections=[...document.querySelectorAll('main > section')]
+const nav=document.querySelector('nav'),mode=document.querySelector('#mode'),meter=document.querySelector('#meter')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const scenes=sections.map((el,i)=>{
+ const button=document.createElement('button')
+ button.textContent=el.dataset.title
+ nav.append(button)
+ const notes=[...el.querySelectorAll('aside button')]
+ const reveals=[...el.querySelectorAll('[data-show]')]
+ const last=Math.max(0,notes.length-1,...reveals.map(n=>Number(n.dataset.show)))
+ el.style.setProperty('--extra',last*48+'vh')
+ button.onclick=()=>{button.blur();previous=stops[index];go(scenes[i].first,true)}
+ notes.forEach((b,k)=>b.onclick=()=>toggle(i,k))
+ return {el,button,last,reveals}
+})
+let stops=[],index=0,quick=false,saved,previous,frame,target
+function layout(){
+ stops=[]
+ scenes.forEach((s,i)=>{
+  s.first=stops.length
+  s.top=s.el.offsetTop
+  s.stride=s.last?(s.el.offsetHeight-innerHeight)/s.last:0
+  for(let k=0;k<=(quick?0:s.last);k++)stops.push({i,k,y:s.top+k*s.stride})
+  s.t=undefined
+ })
+}
+function paint(){
+ let best=Infinity
+ stops.forEach(({y},j)=>{
+  const d=Math.abs(scrollY-y)
+  if(d<best){best=d;index=j}
+ })
+ if(quick)index=stops.findLastIndex(s=>s.y<=scrollY+innerHeight*.18)
+ const current=stops[index]
+ document.body.dataset.theme=scenes[current.i].el.dataset.theme
+ nav.hidden=current.i===0||current.i===scenes.length-1
+ scenes.forEach((s,i)=>{
+  s.button.setAttribute('aria-current',String(current.i===i))
+  const k=quick?s.last:Math.max(0,Math.min(s.last,index-s.first))
+  const raw=s.last?(scrollY-s.top)/s.stride:0
+  const t=quick||reduced.matches||Math.abs(raw-k)<.005?k:Math.max(0,Math.min(s.last,raw))
+  if(s.t===t&&s.k===k)return
+  s.t=t;s.k=k
+  s.reveals.forEach(n=>{
+   const progress=Math.max(0,Math.min(1,t-Number(n.dataset.show)+1))
+   n.style.setProperty('--reveal',progress)
+   n.classList.toggle('off',progress===0)
+  })
+  s.el.dispatchEvent(new CustomEvent('step',{detail:{k,t,quick}}))
+ })
+ meter.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')'
+}
+function cancel(){cancelAnimationFrame(frame);target=undefined}
+function go(j,jump=false){
+ cancel()
+ target=Math.max(0,Math.min(stops.length-1,j))
+ const start=scrollY,delta=stops[target].y-start,begin=performance.now()
+ function move(now){
+  const t=jump||reduced.matches?1:Math.min(1,(now-begin)/900)
+  scrollTo(0,start+delta*(.5-.5*Math.cos(Math.PI*t)))
+  if(t<1)frame=requestAnimationFrame(move)
+  else{target=undefined;paint()}
+ }
+ move(begin)
+}
+function toggle(i=stops[index].i,k){
+ if(!quick)saved=stops[index]
+ quick=!quick
+ document.body.classList.toggle('quick',quick)
+ mode.textContent=quick?'Present · M':'Overview · M'
+ layout()
+ go(scenes[i].first+(quick?0:k??(saved.i===i?saved.k:0)),true)
+}
+mode.onclick=()=>{mode.blur();toggle()}
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key.toLowerCase()==='m'&&!e.repeat){toggle();return}
+ if(e.key==='Backspace'&&previous){
+  e.preventDefault()
+  const back=previous
+  previous=stops[index]
+  go(scenes[back.i].first+(quick?0:back.k),true)
+  return
+ }
+ if(e.key===' '&&e.target.closest('button'))return
+ const d=({' ':e.shiftKey?-1:1,ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1})[e.key]
+ if(d){
+  e.preventDefault()
+  if(e.repeat)return
+  const ahead=(stops[index].y-scrollY)*d>1
+  go(target!==undefined?target+d:ahead?index:index+d)
+ }
+ if(e.key==='Home'||e.key==='End'){e.preventDefault();go(e.key==='Home'?0:stops.length-1,true)}
+})
+for(const event of ['wheel','touchstart','pointerdown'])addEventListener(event,cancel,{passive:true})
+addEventListener('scroll',paint,{passive:true})
+addEventListener('resize',()=>{const j=target??index;layout();go(j,true)})
+history.scrollRestoration='manual'
+layout()
+go(0,true)
+</script>
+</body></html>

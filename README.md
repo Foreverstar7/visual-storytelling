@@ -6,12 +6,13 @@ Turn a talk into an interactive HTML presentation with Codex. Scroll through a d
 
 [Explore the demos](https://foreverstar7.github.io/visual-storytelling/) · [Install](#install) · [Read the skill](skills/visual-storytelling/SKILL.md)
 
-[![Six customers arrive at a café. Watch the timeline change as the café adds a register or a barista.](docs/images/preview.gif)](https://foreverstar7.github.io/visual-storytelling/coffee/)
+[![The stock check and gift card branches split and rejoin before packing.](docs/images/order.webp)](https://foreverstar7.github.io/visual-storytelling/order/)
 
 ## Compare a script with its presentation
 
 | Talk | What to try | Script |
 | --- | --- | --- |
+| [How many routes can one order take?](https://foreverstar7.github.io/visual-storytelling/order/) | Rewind to the split, then trace the path of an order without a card. | [Read](docs/order/script.md) |
 | [Will a second register cut the wait in half?](https://foreverstar7.github.io/visual-storytelling/coffee/) | Follow six orders. Compare the last order with the last pickup. | [Read](docs/coffee/script.md) |
 | [Which bus gets there first?](https://foreverstar7.github.io/visual-storytelling/transit/) | Reach the stop five minutes later and see which bus wins. | [Read](docs/transit/script.md) |
 

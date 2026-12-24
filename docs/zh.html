@@ -24,12 +24,27 @@ small,summary,footer{font-size:15px;font-weight:400}
 details p{max-width:58ch}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid #bac3bc}
 @media(max-width:740px){section{grid-template-columns:1fr}header b{font-size:15px}main{padding-top:20px}.intro{margin-bottom:24px}}
+.feature{display:grid;grid-template-columns:1.9fr 1fr;align-items:center;gap:5%;margin:0 0 42px;padding-bottom:42px;border-bottom:1px solid #bac3bc}
+.feature:has(details[open]){align-items:start}
+.feature h2{font-size:clamp(26px,2.5vw,40px);line-height:1.22;letter-spacing:-.04em;text-wrap:balance;margin:0}
+.feature .actions{margin:24px 0 12px}
+.feature picture{display:block}
+@media(max-width:740px){.feature{grid-template-columns:1fr;gap:20px;padding-bottom:28px;margin-bottom:28px}}
 </style>
 <main>
 <header><b><svg aria-hidden="true" width="32" height="26" viewBox="0 0 32 26" fill="none" stroke-width="3"><path stroke="#ae4019" d="M1 13h8C17 13 15 3 23 3h8"/><path stroke="#127165" d="M1 13h8C17 13 15 23 23 23h8"/></svg>Visual Storytelling</b>
 <a lang="en" href="index.html">English</a></header>
 <h1>讲到哪一步，图就变到哪一步</h1>
 <p class="intro">滚动到图形变化的中途，停下来观察。用方向键继续讲解，按 M 看完整思路。</p>
+<article class="feature">
+<a href="order/zh.html" aria-label="打开演示 · 一笔订单走几条路？"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="images/order-zh.png">
+<img src="images/order-zh.webp" width="1152" height="648" alt="库存检查和贺卡分成两条路径，再汇合到打包环节。">
+</picture></a>
+<div><h2>一笔订单走几条路？</h2><p>从接单到发货，看库存检查与写贺卡怎样从并行变成先后两步。</p>
+<div class="actions"><a href="order/zh.html">打开演示 <span>↗</span></a><small>8 个停顿</small></div>
+<details><summary>阅读讲稿</summary><p>最初，小店接单、打包、发货。</p><p>后来有件商品卖完了，订单却已经接下。</p><p>于是打包前，先查库存。</p><p>再后来，顾客可以选礼物包装，店员要写贺卡。仓库查库存时，店员能不能同时写卡？让两条路在打包前会合。</p><p>可如果缺货，卡就白写了。</p><p>我们把写卡挪到确认有货之后。</p><p>普通订单不需要贺卡，直接去打包。</p><p>最后只看一笔普通订单，它究竟走了哪条路？</p></details></div>
+</article>
 <section><article>
 <a href="coffee/zh.html" aria-label="打开演示 · 多开一个窗口，排队就快一倍吗？"><img src="images/coffee-zh.png" width="1280" height="720" alt="多开一个窗口，排队就快一倍吗？"></a>
 <div class="actions"><a href="coffee/zh.html">打开演示 <span>↗</span></a><small>13 个停顿</small></div>
