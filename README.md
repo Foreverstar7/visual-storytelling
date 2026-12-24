@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Turn a talk into an interactive HTML presentation with Codex. Scroll through a diagram at your own pace, pause between steps, or use the keyboard to move from one idea to the next. The result is one file you can present offline.
+Start with a one-line idea, an existing slide deck, or a finished script. Codex turns it into one interactive HTML file you can present offline. Scroll to pause a diagram mid-change, or use the keyboard to advance one step at a time.
 
 [Explore the demos](https://foreverstar7.github.io/visual-storytelling/) · [Install](#install) · [Read the skill](skills/visual-storytelling/SKILL.md)
 
@@ -32,15 +32,30 @@ For a manual install, copy the entire `skills/visual-storytelling` directory int
 
 ## Make a talk
 
-Attach a manuscript or paste notes along with a prompt like this.
+Give Codex what you have. It decides how much to write from your instructions and the material. You can mix sources or specify what to keep. No mode selection is needed.
+
+**Only an idea** — Codex develops the story and chooses an example for your audience.
 
 ```text
-Use $visual-storytelling to turn my notes into a 12-minute talk for new engineers.
-Show how the queue changes as each bottleneck moves. Keep the manuscript intact.
-Give me one offline HTML file.
+Use $visual-storytelling for a two-minute introduction to undo and redo.
+Explain it to new programmers with two stacks of cards.
 ```
 
-After rehearsal, try “Keep the first diagram on screen while the second register appears. Leave the other scenes alone.” The skill follows your manuscript’s language unless you specify another.
+**Existing material** — Codex can reshape slides, PDFs, tables, and notes into a talk. It can also work from accessible web pages or source code. Reading those inputs depends on the tools and permissions available in your session. The output is HTML. If a file cannot be read, you may need to provide a PDF export or a relevant excerpt.
+
+```text
+Use $visual-storytelling to turn the attached PowerPoint into a talk for store managers.
+Use the spreadsheet for this quarter’s figures. Flag any differences with the slides.
+```
+
+**Finished script** — Codex preserves your sequence, voice, and qualifications while deciding what to show on screen.
+
+```text
+Use $visual-storytelling to turn this script into a 12-minute talk.
+Keep my opening question and reveal the answer only after the comparison.
+```
+
+After rehearsal, try “Keep the first diagram on screen while the second register appears. Leave the other scenes alone.” Specify a language if you want to change it. Otherwise the talk follows the primary material or your prompt.
 
 | Action | Controls |
 | --- | --- |
