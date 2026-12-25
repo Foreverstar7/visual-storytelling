@@ -12,7 +12,7 @@
 
 ## Adapt the example
 
-Each direct section of main contains an article. data-title supplies a short navigation label and data-theme selects a palette. The first and last scenes hide the side navigation. Group related scenes into chapters for long talks. Keep the directory short.
+Each direct section of main contains an article. data-title supplies a short navigation label and data-theme selects a palette. Use data-hide-nav on covers and endings. Omit titles for a continuous story or follow [Chapter navigation](navigation.md) for grouped scenes.
 
 - Start at step 0. An element with data-show="1" appears by step 1. Reserve its space to prevent layout shifts. Each aside button represents one pause and returns readers to it. The largest reveal index or number of overview entries determines the last step. Single screens need no extra buttons. Remove empty or decorative steps.
 - Before the controls script runs, listen for the section's step event. detail.k is the nearest integer step, detail.t is continuous, and detail.quick signals overview mode. Interpolate position and area from t. Label actual values using k. Derive each frame from its current inputs so reversal, direct jumps, and reduced motion all work.

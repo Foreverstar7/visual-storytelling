@@ -34,7 +34,6 @@ body{margin:0;font:1rem/1.5 Arial,sans-serif;background:var(--bg);color:var(--fg
 main{overflow:clip}
 section{height:calc(100vh + var(--extra))}
 article{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;width:74vw;margin-left:21vw}
-section:first-child article,section:last-child article{width:82vw;margin:auto}
 h1,h2{margin:0}
 h1,h2{line-height:1.24;letter-spacing:-.045em;text-wrap:balance}
 h1{font-size:3.1rem}h2{font-size:2.18rem}
@@ -42,9 +41,7 @@ strong{color:var(--a)}
 [data-show]{opacity:var(--reveal);translate:0 calc((1 - var(--reveal)) * .5rem)}
 .off{visibility:hidden}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-nav{background:var(--bg);transition:background-color .45s;position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;z-index:2;font-size:.71rem;color:var(--mut)}
-nav button{display:block;text-align:left;padding:.47rem .6rem;border-left:2px solid;width:100%}
-nav button[aria-current=true],button:hover{color:var(--a)}
+button:hover{color:var(--a)}
 #mode{position:fixed;right:2vw;top:2.5vh;z-index:3;font-size:.68rem;padding:.3rem .65rem;border:1px solid;border-radius:2em}
 #meter{position:fixed;top:0;height:3px;width:100%;background:var(--a);transform-origin:left;z-index:4}
 aside{display:none}
@@ -70,12 +67,27 @@ svg{display:block;width:100%;font:24px Consolas,Arial,sans-serif;fill:currentCol
 .chart .station{fill:var(--bg);stroke:currentColor;stroke-width:6}
 .chart g{opacity:calc(var(--reveal,1) * var(--focus,1))}
 </style>
+<style id="chapter-styles">
+nav{position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:2;font-size:max(13px,.71rem);background:var(--bg);color:var(--mut);transition:background-color .45s,color .45s}
+nav button{display:block;width:100%;text-align:left;padding:.4rem .18rem .4rem calc(.46rem + var(--indent));border-left:2px solid transparent;overflow-wrap:anywhere;line-height:1.38;transition:color .24s,border-color .24s}
+nav button:focus-visible{outline-offset:-2px}
+nav .on-path>button{color:var(--fg)}
+nav button:hover,nav .chapter>button[aria-current=true]{color:var(--a);border-left-color:currentColor}
+nav .branch{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .28s ease,opacity .22s,visibility .28s}
+nav .branch>div{min-height:0;overflow:clip}
+nav .on-path>.branch{grid-template-rows:1fr;opacity:1;visibility:visible}
+nav.compact button{padding-block:.22rem}
+nav.compact .branch .chapter:not(.on-path){display:none}
+nav.compact .chapter:has(> [aria-current])>.branch>div>.chapter,
+nav.compact .branch>div:has(> .chapter>[aria-current])>.chapter{display:block}
+.no-outline article,section[data-hide-nav] article{width:82vw;margin:auto}
+</style>
 <body data-theme="night" tabindex="-1" autofocus>
 <div id="meter"></div>
 <nav aria-label="Chapters"></nav>
 <button id="mode">Overview · M</button>
 <main>
-<section data-title="Two routes" data-theme="night">
+<section data-hide-nav data-title="Two routes" data-theme="night">
 <article>
 <h1>Which bus gets there first?</h1>
 <svg class="map" viewBox="0 0 1160 195" role="img" aria-label="The express and local share a stop and destination">
@@ -113,7 +125,7 @@ svg{display:block;width:100%;font:24px Consolas,Arial,sans-serif;fill:currentCol
 <button>At 08:05 you have missed the 08:02 local. Now both buses leave at 08:12. The express arrives at 08:30 and the local at 08:37. The express wins by seven minutes.</button>
 </aside>
 </article></section>
-<section data-title="The choice" data-theme="night">
+<section data-hide-nav data-title="The choice" data-theme="night">
 <article>
 <h2>The express saves seven minutes.<br>How much longer <strong>will you wait?</strong></h2>
 <aside><button>If the extra wait is under seven minutes, take the express. Over seven, take the local. At exactly seven, they arrive together.</button></aside>
@@ -147,24 +159,105 @@ function timetable(svg,start,departures,labels,t){
  })
 }
 </script>
+<script id="chapter-navigation">
+// Build the chapter tree once, in scene order.
+function createNavigation(nav,sections,jump){
+ const stack=[]
+ let count=0
+ const owners=sections.map((section,i)=>{
+  const {title,depth='1'}=section.dataset
+  if(!title)return stack.at(-1)??null
+  const level=Number(depth)
+  if(!Number.isInteger(level)||level<1||level>stack.length+1)
+   throw new Error('Invalid chapter depth at scene '+(i+1))
+  stack.length=level-1
+  const parent=stack.at(-1)
+  const item=document.createElement('div')
+  item.className='chapter'
+  const button=document.createElement('button')
+  button.textContent=title
+  button.title=title
+  button.style.setProperty('--indent',Math.min(level-1,4)*.54+'rem')
+  button.onclick=()=>{button.blur();jump(i)}
+  item.append(button)
+  if(parent&&!parent.branch){
+   const branch=document.createElement('div')
+   branch.className='branch'
+   branch.inert=true
+   parent.button.setAttribute('aria-expanded','false')
+   parent.children=document.createElement('div')
+   branch.append(parent.children)
+   parent.item.append(branch)
+   parent.branch=branch
+  }
+  const container=parent?parent.children:nav
+  container.append(item)
+  const entry={item,button,parent}
+  stack.push(entry)
+  count++
+  return entry
+ })
+ const enabled=count>1
+ if(!enabled)document.body.classList.add('no-outline')
+ let current
+ function follow(){
+  const box=nav.getBoundingClientRect(),row=current.button.getBoundingClientRect()
+  if(row.top<box.top||row.bottom>box.bottom)
+   nav.scrollTop+=row.top-box.top+(row.height-box.height)/2
+ }
+ function expand(node,open){
+  for(;node;node=node.parent){
+   node.item.classList.toggle('on-path',open)
+   if(node.branch){
+    node.branch.inert=!open
+    node.button.setAttribute('aria-expanded',String(open))
+   }
+  }
+ }
+ function fit(){
+  if(nav.hidden)return
+  nav.classList.remove('compact')
+  if(nav.scrollHeight>nav.clientHeight+1)nav.classList.add('compact')
+  follow()
+ }
+ nav.addEventListener('transitionend',e=>{
+  if(e.propertyName==='grid-template-rows')fit()
+ })
+ addEventListener('resize',fit)
+ return i=>{
+  const next=enabled&&!sections[i].hasAttribute('data-hide-nav')?owners[i]:null
+  if(current===next)return
+  if(current){
+   current.button.removeAttribute('aria-current')
+   expand(current,false)
+  }
+  current=next
+  nav.hidden=!current
+  if(!current)return
+  current.button.setAttribute('aria-current','true')
+  expand(current,true)
+  fit()
+ }
+}
+</script>
 <script>
 // Presentation controls
 const sections=[...document.querySelectorAll('main > section')]
 const nav=document.querySelector('nav'),mode=document.querySelector('#mode'),meter=document.querySelector('#meter')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const scenes=sections.map((el,i)=>{
- const button=document.createElement('button')
- button.textContent=el.dataset.title
- nav.append(button)
  const notes=[...el.querySelectorAll('aside button')]
  const reveals=[...el.querySelectorAll('[data-show]')]
  const last=Math.max(0,notes.length-1,...reveals.map(n=>Number(n.dataset.show)))
  el.style.setProperty('--extra',last*48+'vh')
- button.onclick=()=>{button.blur();previous=stops[index];go(scenes[i].first,true)}
  notes.forEach((b,k)=>b.onclick=()=>toggle(i,k))
- return {el,button,last,reveals}
+ return {el,last,reveals}
 })
 let stops=[],index=0,quick=false,saved,previous,frame,target
+const highlight=createNavigation(nav,sections,i=>{
+ previous=stops[index]
+ go(scenes[i].first,true)
+})
 function layout(){
  stops=[]
  scenes.forEach((s,i)=>{
@@ -184,9 +277,8 @@ function paint(){
  if(quick)index=stops.findLastIndex(s=>s.y<=scrollY+innerHeight*.18)
  const current=stops[index]
  document.body.dataset.theme=scenes[current.i].el.dataset.theme
- nav.hidden=current.i===0||current.i===scenes.length-1
+ highlight(current.i)
  scenes.forEach((s,i)=>{
-  s.button.setAttribute('aria-current',String(current.i===i))
   const k=quick?s.last:Math.max(0,Math.min(s.last,index-s.first))
   const raw=s.last?(scrollY-s.top)/s.stride:0
   const t=quick||reduced.matches||Math.abs(raw-k)<.005?k:Math.max(0,Math.min(s.last,raw))

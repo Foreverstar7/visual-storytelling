@@ -57,6 +57,8 @@ Keep my opening question and reveal the answer only after the comparison.
 
 After rehearsal, try “Keep the first diagram on screen while the second register appears. Leave the other scenes alone.” Specify a language if you want to change it. Otherwise the talk follows the primary material or your prompt.
 
+The skill chooses whether to show a chapter list and how deeply to nest it. Only the active branch expands. The controls stay familiar while the diagrams, layout, and animation change with the subject.
+
 | Action | Controls |
 | --- | --- |
 | Move continuously | Scroll or swipe. Reduced motion uses discrete diagram states. |

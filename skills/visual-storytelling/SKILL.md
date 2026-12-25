@@ -36,6 +36,12 @@ For each pause, decide what the speaker says, what people need to see now, and w
 - Give questions room. Check that the title, chapter list, colors, and legend do not reveal the answer early. An unresolved choice can end the talk.
 - Keep positions, colors, and scales consistent as a diagram evolves. Animate relationships that change. Choose a fresh palette, composition, and type treatment for the subject. Avoid repeated card grids and dashboard layouts.
 
+## Separate interaction from design
+
+Reuse the template for navigation, keyboard and wheel input, progress, reversal, overview, and offline delivery. Choose the narrative, composition, visual language, diagrams, motion, and timing for this audience. Treat the example’s visual style and scene types as optional.
+
+Choose no sidebar, flat chapters, or a nested outline according to the talk. For chapters, read [Chapter navigation](references/navigation.md). Mark only meaningful destinations. Keep the embedded navigation component even when individual scenes hide it.
+
 ## Build and verify
 
 Read [Direction and checks](references/direction.md). Start a separate output file from [the working example](assets/talk.html). Replace its story, title, topic-specific CSS and first script. Keep the general controls and embedded MIT notice. Use inline assets and fonts available locally. Avoid network dependencies and absolute paths. Escape text for HTML or use textContent. Never splice untrusted material into executable code. Everything in the overview travels with the file, so exclude private notes.

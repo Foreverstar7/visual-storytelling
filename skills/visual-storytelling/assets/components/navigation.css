@@ -1,0 +1,13 @@
+nav{position:fixed;left:2vw;top:50%;transform:translateY(-50%);width:16vw;max-height:86vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:2;font-size:max(13px,.71rem);background:var(--bg);color:var(--mut);transition:background-color .45s,color .45s}
+nav button{display:block;width:100%;text-align:left;padding:.4rem .18rem .4rem calc(.46rem + var(--indent));border-left:2px solid transparent;overflow-wrap:anywhere;line-height:1.38;transition:color .24s,border-color .24s}
+nav button:focus-visible{outline-offset:-2px}
+nav .on-path>button{color:var(--fg)}
+nav button:hover,nav .chapter>button[aria-current=true]{color:var(--a);border-left-color:currentColor}
+nav .branch{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .28s ease,opacity .22s,visibility .28s}
+nav .branch>div{min-height:0;overflow:clip}
+nav .on-path>.branch{grid-template-rows:1fr;opacity:1;visibility:visible}
+nav.compact button{padding-block:.22rem}
+nav.compact .branch .chapter:not(.on-path){display:none}
+nav.compact .chapter:has(> [aria-current])>.branch>div>.chapter,
+nav.compact .branch>div:has(> .chapter>[aria-current])>.chapter{display:block}
+.no-outline article,section[data-hide-nav] article{width:82vw;margin:auto}
